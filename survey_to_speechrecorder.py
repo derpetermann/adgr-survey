@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """
-CSV to SpeechRecorder XML Converter
+Excel to SpeechRecorder XML Converter
 -------------------------------------
 Converts a survey in xlsx format into a valid SpeechRecorder XML script,
 matching the structure of SpeechRecPrompts_4.dtd as used in SpeechRecorder v4+.
 
 
 Usage:
-    python survey_to_speechrecorder.py input.csv output.xml sutsilvan
+    python survey_to_speechrecorder.py survey.xlsx ~/speechrecorder sutsilvan
+
 """
 
 import argparse
@@ -18,9 +19,6 @@ import os
 import pandas as pd
 
 import xml.etree.ElementTree as ET
-
-from openpyxl.styles.builtins import output
-
 from schema import get_schema, Section
 
 IMG_TYPES = {
